@@ -1,0 +1,12 @@
+{
+  "name": "mg-plugins",
+  "description": "Pluginy Mateusza Głowani",
+  "owner": { "name": "Mateusz Głowania" },
+  "plugins": [
+    {
+      "name": "angular-best-practices",
+      "source": "./plugins/angular-best-practices",
+      "description": "Planowanie, implementacja i review kodu Angulara dopasowane do wersji frameworka i architektury repo."
+    }
+  ]
+}
