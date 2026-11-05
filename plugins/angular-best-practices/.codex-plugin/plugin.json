@@ -1,0 +1,17 @@
+{
+  "name": "angular-best-practices",
+  "version": "0.1.0",
+  "description": "Planowanie, implementacja i review kodu Angulara dopasowane do wersji frameworka i architektury repo.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Mateusz Głowania"
+  },
+  "license": "MIT",
+  "keywords": ["angular", "rxjs", "typescript", "frontend", "code-review"],
+  "interface": {
+    "displayName": "Angular Best Practices",
+    "shortDescription": "Praktyki Angulara dopasowane do wersji i architektury repo",
+    "developerName": "Mateusz Głowania",
+    "category": "Coding"
+  }
+}
