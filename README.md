@@ -3,10 +3,10 @@
 Marketplace z pluginami dla Claude Code, Cursora i Codexa.
 Każdy plugin ma jedną wspólną treść i trzy manifesty.
 
-| Plugin | Co zawiera |
-|---|---|
-| `angular-best-practices` | skill: praktyki Angulara dopasowane do wersji i architektury repo |
-| `git-guardrails` | skill `commit-message`, reguły Cursora, hook blokujący niebezpieczne komendy gita |
+| Plugin | Obszar | Co zawiera |
+|---|---|---|
+| `angular-best-practices` | frontend | skill: praktyki Angulara dopasowane do wersji i architektury repo |
+| `git-guardrails` | general | skill `commit-message`, reguły Cursora, hook blokujący niebezpieczne komendy gita |
 
 ```
 .
@@ -14,19 +14,22 @@ Każdy plugin ma jedną wspólną treść i trzy manifesty.
 ├── .cursor-plugin/marketplace.json      # marketplace dla Cursora
 ├── .agents/plugins/marketplace.json     # marketplace dla Codexa
 └── plugins/
-    ├── angular-best-practices/
-    │   ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
-    │   └── skills/angular-best-practices/SKILL.md
-    └── git-guardrails/
-        ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
-        ├── skills/commit-message/SKILL.md     # commity i opisy PR
-        ├── rules/                             # reguły Cursora (.mdc)
-        │   ├── git-safety.mdc                 #   alwaysApply: true
-        │   └── commit-messages.mdc            #   dobierana po opisie
-        └── hooks/
-            ├── guard_git.py                   # wspólny skrypt hooka
-            ├── hooks.json                     # Claude Code: PreToolUse/Bash
-            └── cursor-hooks.json              # Cursor: beforeShellExecution
+    ├── general/                             # pluginy dla każdego projektu
+    │   └── git-guardrails/
+    │       ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
+    │       ├── skills/commit-message/SKILL.md     # commity i opisy PR
+    │       ├── rules/                             # reguły Cursora (.mdc)
+    │       │   ├── git-safety.mdc                 #   alwaysApply: true
+    │       │   └── commit-messages.mdc            #   dobierana po opisie
+    │       └── hooks/
+    │           ├── guard_git.py                   # wspólny skrypt hooka
+    │           ├── hooks.json                     # Claude Code: PreToolUse/Bash
+    │           └── cursor-hooks.json              # Cursor: beforeShellExecution
+    ├── frontend/
+    │   └── angular-best-practices/
+    │       ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
+    │       └── skills/angular-best-practices/SKILL.md
+    └── backend/                             # na razie pusty, zob. README.md
 ```
 
 ## git-guardrails: co blokuje hook
@@ -44,7 +47,7 @@ Skrypt potrzebuje tylko `python3`. Test ręczny:
 
 ```bash
 echo '{"tool_input":{"command":"git push -f origin main"}}' \
-  | python3 plugins/git-guardrails/hooks/guard_git.py; echo "exit=$?"
+  | python3 plugins/general/git-guardrails/hooks/guard_git.py; echo "exit=$?"
 ```
 
 Reguły `.mdc` są tylko dla Cursora. W Claude Code ich odpowiednikiem jest
@@ -55,7 +58,7 @@ skill i hook; w Codexie plugin dostarcza sam skill.
 ### Claude Code
 Lokalnie, bez marketplace:
 ```bash
-claude --plugin-dir ./plugins/angular-best-practices
+claude --plugin-dir ./plugins/frontend/angular-best-practices
 ```
 Z marketplace (lokalnego folderu albo repo na GitHubie):
 ```

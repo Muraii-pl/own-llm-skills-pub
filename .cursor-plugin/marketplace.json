@@ -8,25 +8,31 @@
       "name": "angular-best-practices",
       "source": {
         "source": "local",
-        "path": "./plugins/angular-best-practices"
+        "path": "./plugins/frontend/angular-best-practices"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Coding"
+      "category": "Coding",
+      "tags": [
+        "frontend"
+      ]
     },
     {
       "name": "git-guardrails",
       "source": {
         "source": "local",
-        "path": "./plugins/git-guardrails"
+        "path": "./plugins/general/git-guardrails"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Coding"
+      "category": "Coding",
+      "tags": [
+        "general"
+      ]
     }
   ]
 }

@@ -7,13 +7,19 @@
   "plugins": [
     {
       "name": "angular-best-practices",
-      "source": "./plugins/angular-best-practices",
-      "description": "Planowanie, implementacja i review kodu Angulara dopasowane do wersji frameworka i architektury repo."
+      "source": "./plugins/frontend/angular-best-practices",
+      "description": "Planowanie, implementacja i review kodu Angulara dopasowane do wersji frameworka i architektury repo.",
+      "tags": [
+        "frontend"
+      ]
     },
     {
       "name": "git-guardrails",
-      "source": "./plugins/git-guardrails",
-      "description": "Bezpieczna praca z gitem: skill do commitów i opisów PR, reguły dla agenta i hook blokujący niebezpieczne komendy."
+      "source": "./plugins/general/git-guardrails",
+      "description": "Bezpieczna praca z gitem: skill do commitów i opisów PR, reguły dla agenta i hook blokujący niebezpieczne komendy.",
+      "tags": [
+        "general"
+      ]
     }
   ]
 }
