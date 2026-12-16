@@ -1,0 +1,10 @@
+{
+  "name": "git-guardrails",
+  "version": "0.1.0",
+  "description": "Bezpieczna praca z gitem: skill do commitów i opisów PR, reguły dla agenta i hook blokujący niebezpieczne komendy.",
+  "author": {
+    "name": "Mateusz Głowania"
+  },
+  "license": "MIT",
+  "keywords": ["git", "commit", "pull-request", "hooks", "safety"]
+}

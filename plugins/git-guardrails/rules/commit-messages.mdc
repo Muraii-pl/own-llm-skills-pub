@@ -1,0 +1,14 @@
+---
+description: Konwencja komunikatów commitów i opisów PR. Stosuj przy tworzeniu commitów, PR i MR.
+alwaysApply: false
+---
+
+# Komunikaty commitów
+
+- Najpierw konwencja repo (`git log`, commitlint, CONTRIBUTING.md),
+  w drugiej kolejności Conventional Commits: `typ(zakres): opis`.
+- Tytuł do 72 znaków, tryb rozkazujący, bez kropki na końcu.
+- Treść wyjaśnia *dlaczego*. Numer ticketu w stopce (`Refs: ABC-123`)
+  albo w prefiksie, jeśli tak robi repo.
+- Opisuj tylko to, co jest w `git diff --staged`.
+- Szczegóły i szablon opisu PR: skill `commit-message`.

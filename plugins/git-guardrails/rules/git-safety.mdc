@@ -1,0 +1,19 @@
+---
+description: Bezpieczna praca z gitem: czego agent nie robi bez wyraźnej zgody
+alwaysApply: true
+---
+
+# Bezpieczeństwo gita
+
+- Nie wykonuj `git push --force` ani `--force-with-lease` na `main`,
+  `master`, `develop` ani gałęziach release. Na własnej gałęzi tylko
+  `--force-with-lease` i tylko po zgodzie użytkownika.
+- Nie commituj ani nie pushuj, jeśli użytkownik o to nie poprosił.
+  Na gałęzi głównej najpierw utwórz gałąź roboczą.
+- Nie używaj `--no-verify`. Gdy hook nie przechodzi, napraw przyczynę.
+- Przed `git reset --hard`, `git clean -fd`, `git checkout -- .`
+  i `git stash drop` pokaż, co zostanie utracone, i zapytaj.
+- Nie dodawaj do repo sekretów: `.env*`, `*.pem`, `*.key`,
+  `credentials.*`, `id_rsa*`. Gdy taki plik jest w stage'u, zatrzymaj się.
+- Nie zmieniaj historii, która jest już na zdalnym repo (rebase, amend),
+  bez zgody.

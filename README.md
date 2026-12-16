@@ -1,19 +1,54 @@
 # mg-plugins
 
-Marketplace z pluginem **angular-best-practices** dla Claude Code, Cursora i Codexa.
-Jeden wspólny `SKILL.md`, trzy manifesty.
+Marketplace z pluginami dla Claude Code, Cursora i Codexa.
+Każdy plugin ma jedną wspólną treść i trzy manifesty.
+
+| Plugin | Co zawiera |
+|---|---|
+| `angular-best-practices` | skill: praktyki Angulara dopasowane do wersji i architektury repo |
+| `git-guardrails` | skill `commit-message`, reguły Cursora, hook blokujący niebezpieczne komendy gita |
 
 ```
 .
 ├── .claude-plugin/marketplace.json      # marketplace dla Claude Code
 ├── .cursor-plugin/marketplace.json      # marketplace dla Cursora
 ├── .agents/plugins/marketplace.json     # marketplace dla Codexa
-└── plugins/angular-best-practices/
-    ├── .claude-plugin/plugin.json
-    ├── .cursor-plugin/plugin.json
-    ├── .codex-plugin/plugin.json
-    └── skills/angular-best-practices/SKILL.md   # wspólna treść
+└── plugins/
+    ├── angular-best-practices/
+    │   ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
+    │   └── skills/angular-best-practices/SKILL.md
+    └── git-guardrails/
+        ├── .claude-plugin/ .cursor-plugin/ .codex-plugin/   # manifesty
+        ├── skills/commit-message/SKILL.md     # commity i opisy PR
+        ├── rules/                             # reguły Cursora (.mdc)
+        │   ├── git-safety.mdc                 #   alwaysApply: true
+        │   └── commit-messages.mdc            #   dobierana po opisie
+        └── hooks/
+            ├── guard_git.py                   # wspólny skrypt hooka
+            ├── hooks.json                     # Claude Code: PreToolUse/Bash
+            └── cursor-hooks.json              # Cursor: beforeShellExecution
 ```
+
+## git-guardrails: co blokuje hook
+
+Hook uruchamia się przed każdą komendą powłoki agenta i odrzuca:
+
+- force push (`--force`, `--force-with-lease`, `+refspec`) na `main`, `master`, `develop`,
+- `--force` / `-f` na dowolną gałąź (podpowiada `--force-with-lease`),
+- `--no-verify` w każdej komendzie gita,
+- `git add` plików wyglądających na sekrety (`.env*`, `*.pem`, `*.key`, `id_rsa*`, `credentials.*`),
+- `git reset --hard` i `git clean -f`.
+
+Powód blokady trafia do agenta, więc może zaproponować bezpieczną alternatywę.
+Skrypt potrzebuje tylko `python3`. Test ręczny:
+
+```bash
+echo '{"tool_input":{"command":"git push -f origin main"}}' \
+  | python3 plugins/git-guardrails/hooks/guard_git.py; echo "exit=$?"
+```
+
+Reguły `.mdc` są tylko dla Cursora. W Claude Code ich odpowiednikiem jest
+skill i hook; w Codexie plugin dostarcza sam skill.
 
 ## Instalacja
 
@@ -26,6 +61,7 @@ Z marketplace (lokalnego folderu albo repo na GitHubie):
 ```
 /plugin marketplace add ./ścieżka/do/tego/repo      # lub: /plugin marketplace add user/repo
 /plugin install angular-best-practices@mg-plugins
+/plugin install git-guardrails@mg-plugins
 ```
 
 ### Cursor
@@ -40,4 +76,4 @@ dopisz ten wpis do `~/.agents/plugins/marketplace.json` (ścieżkę `path` ustaw
 na absolutną albo względną do tego pliku).
 
 ## Zmiana wersji
-Przy wydaniu podbij `version` we wszystkich trzech `plugin.json`.
+Przy wydaniu podbij `version` we wszystkich trzech `plugin.json` danego pluginu.
